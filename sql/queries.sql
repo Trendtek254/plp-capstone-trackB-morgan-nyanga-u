@@ -95,3 +95,21 @@ SELECT
     ) AS value_rank
 FROM county_summary
 ORDER BY value_rank;
+
+-- =====================================================
+-- QUERY 6: A/B EXPERIMENT CONVERSION ANALYSIS
+-- Purpose: Compare customer conversion rates
+-- between experimental groups.
+-- =====================================================
+
+SELECT
+    "group",
+    COUNT(*) AS total_users,
+    SUM(converted) AS converted_users,
+    COUNT(*) - SUM(converted) AS non_converted_users,
+    ROUND(
+        100.0 * SUM(converted) / COUNT(*), 2
+    ) AS conversion_rate
+FROM experiment
+GROUP BY "group"
+ORDER BY "group";
