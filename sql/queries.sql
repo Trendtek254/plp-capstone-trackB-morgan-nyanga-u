@@ -71,3 +71,27 @@ FROM transactions
 GROUP BY product
 HAVING COUNT(*) > 1500
 ORDER BY total_value DESC;
+
+-- =====================================================
+-- QUERY 5: RANK COUNTIES BY TRANSACTION VALUE
+-- Purpose: Rank counties using a SQL window function.
+-- =====================================================
+
+WITH county_summary AS (
+    SELECT
+        u.county,
+        SUM(t.amount) AS total_value
+    FROM transactions t
+    JOIN users u
+        ON t.user_id = u.user_id
+    GROUP BY u.county
+)
+
+SELECT
+    county,
+    total_value,
+    RANK() OVER (
+        ORDER BY total_value DESC
+    ) AS value_rank
+FROM county_summary
+ORDER BY value_rank;
