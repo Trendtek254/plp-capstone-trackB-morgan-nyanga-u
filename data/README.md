@@ -29,3 +29,8 @@ The dataset can be regenerated using the project's `generate_data.py` script.
 
 ## Limitations
 Because the data is synthetic, findings and recommendations should not be treated as evidence of actual PesaPap customer behaviour or business performance.
+## Interactive Dashboard
+
+Explore the PesaPap Mobile Money Performance Dashboard:
+
+[View Interactive Dashboard](https://datastudio.google.com/reporting/7b2825c1-306f-4518-8eec-c9bfe706cf08)
