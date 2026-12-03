@@ -1,7 +1,7 @@
 # Data Documentation
 ## Author
 
-**Name:** Morgan Nyanga  
+**Name:** Morgan Nyangau  
 **Program:** PLP Academy – Data Analytics  
 **Capstone Track:** Track B – Fintech and Mobile Money  
 **Project:** PesaPap Mobile Money Analytics
