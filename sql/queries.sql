@@ -56,3 +56,18 @@ JOIN users u
     ON t.user_id = u.user_id
 GROUP BY u.county
 ORDER BY total_value DESC;
+
+-- =====================================================
+-- QUERY 4: FILTER PRODUCTS USING HAVING
+-- Purpose: Identify products with more than
+-- 1,500 transactions.
+-- =====================================================
+
+SELECT
+    product,
+    COUNT(*) AS total_transactions,
+    SUM(amount) AS total_value
+FROM transactions
+GROUP BY product
+HAVING COUNT(*) > 1500
+ORDER BY total_value DESC;
