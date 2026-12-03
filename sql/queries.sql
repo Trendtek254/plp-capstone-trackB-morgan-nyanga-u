@@ -35,3 +35,24 @@ SELECT
 FROM transactions
 GROUP BY product
 ORDER BY total_value DESC;
+
+
+
+
+-- =====================================================
+-- QUERY 3: COUNTY PERFORMANCE
+-- Purpose: Analyse transaction activity by county.
+-- Uses JOIN to connect customers and transactions.
+-- =====================================================
+
+SELECT
+    u.county,
+    COUNT(t.txn_id) AS total_transactions,
+    COUNT(DISTINCT t.user_id) AS active_customers,
+    SUM(t.amount) AS total_value,
+    ROUND(AVG(t.amount), 2) AS average_value
+FROM transactions t
+JOIN users u
+    ON t.user_id = u.user_id
+GROUP BY u.county
+ORDER BY total_value DESC;
